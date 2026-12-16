@@ -247,6 +247,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 @media (max-width:700px){.org{grid-template-columns:minmax(0,1fr)}.org .logo,.org .ent{grid-row:auto}.logo.lg{width:100%;height:120px}.ent.lg.ic{min-width:100%;height:120px}.org b{font-size:19px}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 <div class="wrap">
@@ -305,6 +306,15 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 <div class="tl-wrap"><svg id="timeline" role="img" aria-label="الخط الزمني للمسيرة المهنية من 1999 إلى 2026"></svg></div>
 <div class="tl-legend" id="tl-legend"></div>
 <div class="roles" id="roles"></div>
+</div>
+</section>
+
+<section id="projmap">
+<div class="sec-head"><div><div class="eyebrow">خريطة المشاريع</div><h2>أين أُنجز العمل على أرض الواقع</h2></div><p>كل دائرة موقع مشروع، حجمها حسب عدد المشاريع فيه ولونها حسب الدولة. المعيّنات تشير إلى مقار العمل. اختر دبوساً لعرض مشاريعه وفتح ملصقاتها.</p></div>
+<div class="panel">
+<div class="map-tools" id="pm-tools" role="group" aria-label="تصفية الخريطة حسب الدولة"><span class="mcount" id="pm-count"></span></div>
+<div id="pmap" role="region" aria-label="خريطة مواقع المشاريع"></div>
+<div class="map-foot" id="pm-foot"></div>
 </div>
 </section>
 
@@ -781,5 +791,7 @@ rows.forEach(r=>L.append(el('details',{},el('summary',{},el('span',{className:'d
 $('#rsa-q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();list();};chips();list();})();
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/map.js"></script>
 </body>
 </html>
