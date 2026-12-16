@@ -77,11 +77,15 @@ P.forEach((p,i)=>{if(PL[i])g(PL[i]).proj.push(p);});
 ROLES.forEach((r,i)=>{if(RL[i])g(RL[i]).roles.push(r);});
 
 const map=Lf.map(box,{scrollWheelZoom:false,worldCopyJump:true,minZoom:2});
-const dark=()=>{const b=cv('--bg');const m=b.match(/^#?([0-9a-f]{6})$/i);if(!m)return false;const n=parseInt(m[1],16);return((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)<128;};
-const tileUrl=d=>`https://{s}.basemaps.cartocdn.com/${d?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`;
-const tiles=Lf.tileLayer(tileUrl(dark()),{subdomains:'abcd',maxZoom:18,
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{tiles.setUrl(tileUrl(dark()));draw(cur);});
+const carto=d=>`https://{s}.basemaps.cartocdn.com/${d?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`;
+const cartoAttr='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const osm=Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const light=Lf.tileLayer(carto(false),{subdomains:'abcd',maxZoom:19,attribution:cartoAttr});
+const darkL=Lf.tileLayer(carto(true),{subdomains:'abcd',maxZoom:19,attribution:cartoAttr});
+
+Lf.control.layers(AR?{'OpenStreetMap':osm,'خريطة فاتحة':light,'خريطة داكنة':darkL}:{'OpenStreetMap':osm,'Light':light,'Dark':darkL},null).addTo(map);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>draw(cur));
 map.once('focus',()=>map.scrollWheelZoom.enable());
 
 function openPoster(p){
