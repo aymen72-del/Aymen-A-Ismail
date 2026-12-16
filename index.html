@@ -56,6 +56,9 @@ button{font:inherit;color:inherit}
 .lang-switch:hover{background:color-mix(in srgb,var(--sign-ink) 20%,transparent)}
 .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-bottom:6px}
 .cred{border:1.5px solid color-mix(in srgb,var(--sign-ink) 70%,transparent);border-radius:6px;padding:4px 10px;font:600 14px/1.2 var(--f-display);letter-spacing:.02em}
+.creds.mem{margin-top:8px;align-items:center}
+.creds.mem .lbl{font:500 11.5px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.creds.mem .cred{font-size:13px;border-width:1px}
 .cred small{font:400 12px var(--f-body);opacity:.85;margin-inline-start:6px}
 
 /* KPI tiles */
@@ -270,7 +273,14 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     <div class="creds">
       <span class="cred">MSc Transportation Engineering<small>George Mason University, 2007</small></span>
       <span class="cred">BSc (Hons)<small>Sudan University of Science &amp; Technology, 1999</small></span>
-      <span class="cred">Professional Engineer<small>Saudi Council of Engineers</small></span>
+      <span class="cred">Professional Engineer<small>Saudi Council of Engineers · No. 187250</small></span>
+    </div>
+    <div class="creds mem" aria-label="Professional memberships">
+      <span class="lbl">Memberships</span>
+      <span class="cred" title="Institute of Transportation Engineers">ITE<small>Member · No. 1049514</small></span>
+      <span class="cred" title="American Society of Civil Engineers">ASCE<small>Member · No. 9855469</small></span>
+      <span class="cred" title="National Society of Black Engineers">NSBE<small>Member · No. 264692</small></span>
+      <span class="cred" title="The Institution of Civil Engineers">ICE<small>Member · No. 73795466</small></span>
     </div>
   </header>
 
